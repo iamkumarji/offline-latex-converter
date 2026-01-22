@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  @apply bg-slate-50 text-slate-900;
+}
+
+.dark body,
+body.dark {
+  @apply bg-slate-900 text-slate-100;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-200;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-slate-700;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-500;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* LaTeX code highlighting */
+.latex-code {
+  @apply font-mono text-sm leading-relaxed;
+}
+
+.latex-code .keyword {
+  @apply text-blue-600;
+}
+
+.latex-code .command {
+  @apply text-purple-600;
+}
+
+.latex-code .bracket {
+  @apply text-yellow-600;
+}
+
+.latex-code .comment {
+  @apply text-green-600;
+}
+
+.latex-code .string {
+  @apply text-orange-600;
+}
+
+/* Textarea styling */
+textarea {
+  @apply font-mono;
+}
+
+/* Animation for loading */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Tab transitions */
+.tab-content {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* File drop zone */
+.drop-zone-active {
+  @apply border-primary-500 bg-primary-50;
+}
